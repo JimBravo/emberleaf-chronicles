@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230b1020%27/%3E%3Cpath d=%27M8 2c2 3 4 4 4 7a4 4 0 0 1-8 0c0-1 .5-2 1.5-3 .2 1 .8 1.5 1.5 1.5C7 6 7 4 8 2z%27 fill=%27%23ffb347%27/%3E%3C/svg%3E" />
+    <meta name="description" content="Emberleaf: The Hollow Crown — an original 16-bit style action-adventure for one to four players." />
+    <title>Emberleaf: The Hollow Crown</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="shell">
+        <canvas id="game" width="480" height="270" aria-label="Game view"></canvas>
+
+        <!-- Heads-up display -->
+        <div id="hud" class="hidden" aria-hidden="true">
+          <div id="hud-left" class="hud-card">
+            <div class="hud-name-row"><span id="hud-name">Wanderer</span><span id="hud-lv" class="gold">Lv.1</span></div>
+            <div id="hud-hearts" class="hearts" aria-label="Health"></div>
+            <div class="hud-sub"><span id="hud-coins" class="gold">◈ 0</span><span id="hud-time">Day 1 · 08:00</span></div>
+          </div>
+          <div id="hud-top-center">
+            <div id="location-banner"></div>
+            <div id="party-pill" class="hidden"></div>
+          </div>
+          <div id="hud-right" class="hud-card">
+            <div class="tracker-title">Journal</div>
+            <div id="tracker"></div>
+          </div>
+          <div id="hud-prompt"></div>
+          <div id="hud-hint" class="hud-hint"></div>
+          <div id="hud-chatlog" class="chatlog"></div>
+          <div id="hud-actions">
+            <button type="button" data-hud="inventory" title="Inventory (I)"><b>I</b><span>Bag</span></button>
+            <button type="button" data-hud="map" title="Map (M)"><b>M</b><span>Map</span></button>
+            <button type="button" data-hud="journal" title="Journal (L)"><b>L</b><span>Quests</span></button>
+            <button type="button" data-hud="character" title="Character (C)"><b>C</b><span>Hero</span></button>
+            <button type="button" data-hud="chat" title="Chat (T)"><b>T</b><span>Chat</span></button>
+            <button type="button" data-hud="menu" title="Menu (Esc)"><b>☰</b><span>Menu</span></button>
+          </div>
+          <div id="hud-weapons"></div>
+          <div id="chatbox" class="hidden">
+            <div id="chatlog-full"></div>
+            <div class="chat-input-row">
+              <input id="chat-input" type="text" maxlength="180" autocomplete="off" placeholder="Press Enter to send · Esc to close" />
+              <button id="chat-send" type="button">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal layer -->
+        <div id="modal-root" class="hidden" role="dialog" aria-modal="true"></div>
+
+        <!-- Dialogue layer -->
+        <div id="dialogue-root" class="hidden"></div>
+
+        <!-- Fishing layer -->
+        <div id="fishing-root" class="hidden"></div>
+
+        <!-- Title screen -->
+        <div id="title-screen">
+          <div class="title-vignette"></div>
+          <div class="title-content">
+            <div class="title-kicker">A 16-BIT ADVENTURE</div>
+            <h1 class="title-logo"><span>EMBERLEAF</span></h1>
+            <div class="title-sub">THE HOLLOW CROWN</div>
+            <p class="title-blurb">Wake the beacons. Brave the Hollow. Become legend.</p>
+            <div class="title-buttons">
+              <button type="button" class="btn btn-primary" data-title="new">New Adventure</button>
+              <button type="button" class="btn" data-title="continue" id="btn-continue">Continue</button>
+              <button type="button" class="btn" data-title="host">Host Co-op</button>
+              <button type="button" class="btn" data-title="join">Join With Code</button>
+              <button type="button" class="btn btn-ghost" data-title="help">How to Play</button>
+            </div>
+            <div class="title-foot">Original world · Solo or 2–4 player drop-in co-op · Saves in your browser</div>
+          </div>
+          <div id="title-toast" class="title-toast hidden"></div>
+        </div>
+
+        <!-- Character creator (also used by the title flow) -->
+        <div id="creator-root" class="hidden"></div>
+
+        <!-- Connection / loading veil -->
+        <div id="veil" class="hidden"><div class="veil-box"><div class="spinner"></div><div id="veil-text">Connecting…</div></div></div>
+
+        <!-- Toast layer -->
+        <div id="toast-root"></div>
+      </div>
+      <div id="below-shell">
+        <span><b>Move</b> WASD / Arrows</span>
+        <span><b>Attack</b> J</span>
+        <span><b>Bow</b> K</span>
+        <span><b>Boomerang</b> R</span>
+        <span><b>Interact</b> E</span>
+        <span><b>Potion</b> Q</span>
+        <span><b>Fish</b> F</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

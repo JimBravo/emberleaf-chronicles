@@ -1,0 +1,23 @@
+{
+  "name": "emberleaf-chronicles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Emberleaf: The Hollow Crown - an original 16-bit style action-adventure with optional drop-in co-op.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "5.2.6",
+    "peerjs": "1.5.5"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}
