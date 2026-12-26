@@ -18,6 +18,7 @@ import {
 } from './render.js';
 import { playMixin } from './engine-play.js';
 import { netMixin } from './engine-net.js';
+import { setupTouchControls } from './touch.js';
 import { clamp, loadJSON, saveJSON, esc } from '../core/utils.js';
 import { activeSideCount, currentMain } from '../data/quests.js';
 
@@ -104,6 +105,7 @@ export class Game {
     UI.bindChat({ onSend: (t) => this.sendChat(t), onClose: () => this.closeChat() });
     this.loadSettings();
     this.bindInput();
+    this.touch = setupTouchControls(this);
     const unlock = () => this.audio.init();
     window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
@@ -145,6 +147,7 @@ export class Game {
     if (this.state === 'title') this.titleTime += dt;
     try {
       if (this.state === 'playing') this.update(dt);
+      this.touch?.sync();
       this.render();
     } catch (err) {
       // Keep the loop alive and surface the problem once.

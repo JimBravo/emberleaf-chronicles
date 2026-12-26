@@ -658,7 +658,8 @@ export function showHelp(h) {
           <li><b>Sleep</b> at an inn for 8 hours or a 3-day retreat. Camps offer a free 8-hour rest with partial healing.</li>
           <li><b>Boats:</b> at a dock press E to launch. Sail with WASD; press E beside land to step ashore. Fish from the boat with F. Five islands hide treasure.</li>
           <li><b>Fishing:</b> press E at a ripple or F on a boat, then press Space / F / E when the bobber crosses the ember zone.</li>
-          <li><b>Forge:</b> upgrades use coins, and from level 4 also Ember Ore. Sell unwanted finds to afford the next upgrade.</li>
+          <li><b>Touch screens:</b> on a phone or tablet an on-screen pad and buttons appear: the pad moves, J attacks, K bows, R throws, E interacts, Q drinks a potion, F fishes, and the bottom row opens the menus. Each button shows the same key letter that the prompts mention.</li>
+          <li><b>Forge:</b> upgrades use coins, and from level 3 upward also Ember Ore. Sell unwanted finds to afford the next upgrade.</li>
           <li><b>Co-op:</b> Host from this menu at any time. Friends use Join With Code. Press T to chat; voice is optional.</li>
         </ul>
       </div>

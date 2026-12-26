@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1020" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230b1020%27/%3E%3Cpath d=%27M8 2c2 3 4 4 4 7a4 4 0 0 1-8 0c0-1 .5-2 1.5-3 .2 1 .8 1.5 1.5 1.5C7 6 7 4 8 2z%27 fill=%27%23ffb347%27/%3E%3C/svg%3E" />
     <meta name="description" content="Emberleaf: The Hollow Crown — an original 16-bit style action-adventure for one to four players." />
@@ -46,6 +46,34 @@
               <input id="chat-input" type="text" maxlength="180" autocomplete="off" placeholder="Press Enter to send · Esc to close" />
               <button id="chat-send" type="button">Send</button>
             </div>
+          </div>
+        </div>
+
+        <!-- On-screen touch controls (shown on touch devices only) -->
+        <div id="touch-controls" class="hidden" aria-hidden="true">
+          <div id="touch-move" class="touch-dpad" aria-label="Move">
+            <button type="button" class="tbtn d-up" aria-label="Move up">▲</button>
+            <button type="button" class="tbtn d-left" aria-label="Move left">◀</button>
+            <span class="d-core" aria-hidden="true"></span>
+            <button type="button" class="tbtn d-right" aria-label="Move right">▶</button>
+            <button type="button" class="tbtn d-down" aria-label="Move down">▼</button>
+          </div>
+          <div id="touch-menus" class="touch-menus">
+            <button type="button" class="tbtn" data-touch="inventory" aria-label="Bag"><b>I</b><span>Bag</span></button>
+            <button type="button" class="tbtn" data-touch="map" aria-label="Map"><b>M</b><span>Map</span></button>
+            <button type="button" class="tbtn" data-touch="journal" aria-label="Quests"><b>L</b><span>Quests</span></button>
+            <button type="button" class="tbtn" data-touch="character" aria-label="Hero"><b>C</b><span>Hero</span></button>
+            <button type="button" class="tbtn" data-touch="chat" aria-label="Chat"><b>T</b><span>Chat</span></button>
+            <button type="button" class="tbtn" data-touch="menu" aria-label="Menu"><b>☰</b><span>Menu</span></button>
+          </div>
+          <button type="button" id="touch-menu-compact" class="tbtn" data-touch="menu" aria-label="Menu"><b>☰</b><span>Menu</span></button>
+          <div id="touch-actions" class="touch-actions">
+            <button type="button" class="tbtn a-potion" data-touch="potion" aria-label="Drink potion"><b>Q</b></button>
+            <button type="button" class="tbtn a-bow" data-touch="bow" aria-label="Bow"><b>K</b><span>Bow</span></button>
+            <button type="button" class="tbtn a-boom" data-touch="boomerang" aria-label="Boomerang"><b>R</b></button>
+            <button type="button" class="tbtn a-fish" data-touch="fish" aria-label="Fish"><b>F</b></button>
+            <button type="button" class="tbtn a-talk" data-touch="interact" aria-label="Interact"><b>E</b><span>Talk</span></button>
+            <button type="button" class="tbtn a-sword" data-touch="sword" aria-label="Attack"><b>J</b><span>Swing</span></button>
           </div>
         </div>
 

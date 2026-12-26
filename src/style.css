@@ -359,3 +359,110 @@ kbd {
 .creator-note { font-size: 11px; color: var(--muted); line-height: 1.4; background: rgba(255, 211, 107, 0.06); border-left: 2px solid var(--gold); padding: 6px 8px; border-radius: 3px; }
 .creator-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .creator-foot-right { display: flex; gap: 8px; margin-left: auto; }
+
+/* ------------------------------------------------------------------ */
+/* Touch controls (phones and tablets only)                            */
+/* ------------------------------------------------------------------ */
+body.touch-mode, body.touch-mode button { touch-action: manipulation; }
+
+#touch-controls {
+  --th: var(--shell-h, 320px);
+  --t-gap: clamp(3px, calc(var(--th) * 0.014), 7px);
+  --t-dpad: clamp(92px, calc(var(--th) * 0.42), 156px);
+  --t-big: clamp(48px, calc(var(--th) * 0.2), 76px);
+  --t-med: clamp(40px, calc(var(--th) * 0.155), 60px);
+  --t-sml: clamp(32px, calc(var(--th) * 0.12), 48px);
+  --t-menu: clamp(30px, calc(var(--th) * 0.11), 46px);
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  font-family: var(--body); -webkit-tap-highlight-color: transparent;
+}
+#touch-controls .tbtn {
+  pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  margin: 0; padding: 0; border-radius: 50%;
+  border: 2px solid rgba(150, 166, 240, 0.6);
+  background: radial-gradient(circle at 35% 26%, rgba(58, 70, 134, 0.86), rgba(13, 17, 38, 0.86));
+  color: var(--parch); box-shadow: 0 3px 0 rgba(8, 10, 24, 0.85), 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.05s, background 0.05s;
+}
+#touch-controls .tbtn b {
+  font-family: var(--pixel); font-weight: 400; line-height: 1; color: var(--gold);
+  font-size: clamp(9px, calc(var(--th) * 0.03), 16px);
+}
+#touch-controls .tbtn span { font-size: clamp(6px, calc(var(--th) * 0.023), 9px); line-height: 1; color: var(--muted); letter-spacing: 0.2px; }
+#touch-controls .tbtn.pressed, #touch-controls .tbtn:active {
+  transform: translateY(2px) scale(0.95);
+  background: radial-gradient(circle at 35% 26%, #ffd977, #e8962f); border-color: #fff3c4;
+  box-shadow: 0 1px 0 #7a4a12;
+}
+#touch-controls .tbtn.pressed b, #touch-controls .tbtn.pressed span { color: #2a1606; }
+#touch-controls.disabled .tbtn { opacity: 0.42; }
+
+/* Direction pad: a 3 x 3 cross that follows the finger */
+.touch-dpad {
+  position: absolute; left: var(--t-gap); bottom: var(--t-gap);
+  width: var(--t-dpad); height: var(--t-dpad);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;
+  pointer-events: auto; touch-action: none;
+}
+#touch-controls .touch-dpad .tbtn {
+  border-radius: 9px; font-family: var(--body); color: var(--parch);
+  font-size: calc(var(--t-dpad) * 0.17); line-height: 1; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.touch-dpad .d-up { grid-area: 1 / 2; border-radius: calc(var(--t-dpad) * 0.1) calc(var(--t-dpad) * 0.1) 4px 4px; }
+.touch-dpad .d-left { grid-area: 2 / 1; border-radius: calc(var(--t-dpad) * 0.1) 4px 4px calc(var(--t-dpad) * 0.1); }
+.touch-dpad .d-right { grid-area: 2 / 3; border-radius: 4px calc(var(--t-dpad) * 0.1) calc(var(--t-dpad) * 0.1) 4px; }
+.touch-dpad .d-down { grid-area: 3 / 2; border-radius: 4px 4px calc(var(--t-dpad) * 0.1) calc(var(--t-dpad) * 0.1); }
+.touch-dpad .d-core {
+  grid-area: 2 / 2; margin: 22%; border-radius: 50%;
+  background: rgba(16, 20, 44, 0.72); border: 1px solid rgba(120, 136, 210, 0.35);
+}
+
+/* Menu row, centred along the bottom */
+.touch-menus {
+  position: absolute; left: 50%; bottom: var(--t-gap); transform: translateX(-50%);
+  display: flex; gap: var(--t-gap); pointer-events: auto;
+}
+#touch-controls .touch-menus .tbtn {
+  width: var(--t-menu); height: var(--t-menu); border-radius: 9px; gap: 2px;
+}
+#touch-controls .touch-menus .tbtn b { font-size: clamp(8px, calc(var(--th) * 0.027), 13px); }
+
+/* Small-screen fallback: one Menu button beside the pad (the pause menu holds the rest) */
+#touch-controls #touch-menu-compact { display: none; }
+#touch-controls.narrow #touch-menus { display: none; }
+#touch-controls.narrow #touch-menu-compact {
+  display: flex; position: absolute; left: calc(var(--t-gap) * 2 + var(--t-dpad)); bottom: var(--t-gap);
+  width: var(--t-menu); height: var(--t-menu); border-radius: 9px;
+}
+
+/* Action cluster: potion, bow, boomerang on top; fish, interact, attack below */
+.touch-actions {
+  position: absolute; right: var(--t-gap); bottom: var(--t-gap);
+  display: grid; gap: var(--t-gap); align-items: end; justify-items: center; pointer-events: auto;
+  grid-template-areas: "potion bow boom" "fish talk sword";
+}
+.touch-actions .a-potion { grid-area: potion; width: var(--t-sml); height: var(--t-sml); }
+.touch-actions .a-fish { grid-area: fish; width: var(--t-sml); height: var(--t-sml); }
+.touch-actions .a-bow { grid-area: bow; width: var(--t-med); height: var(--t-med); }
+.touch-actions .a-talk { grid-area: talk; width: var(--t-med); height: var(--t-med); }
+.touch-actions .a-boom { grid-area: boom; width: var(--t-sml); height: var(--t-sml); margin-bottom: calc(var(--t-gap) * 2); }
+.touch-actions .a-sword { grid-area: sword; width: var(--t-big); height: var(--t-big); }
+.touch-actions .a-sword b { font-size: clamp(12px, calc(var(--th) * 0.055), 22px); }
+.touch-actions .a-sword span { font-size: clamp(6px, calc(var(--th) * 0.024), 9px); }
+.touch-actions .a-talk b { font-size: clamp(11px, calc(var(--th) * 0.042), 17px); }
+
+/* On touch devices the bottom HUD rows are replaced by the controls above */
+body.touch-mode #below-shell { display: none; }
+body.touch-mode #hud-actions, body.touch-mode #hud-weapons { display: none; }
+body.touch-mode #hud-prompt {
+  bottom: calc(var(--shell-h, 320px) * 0.46 + 6px); max-width: 40%; white-space: normal;
+  text-align: center; line-height: 1.55;
+}
+body.touch-mode .chatlog {
+  top: 84px; bottom: auto; left: 50%; transform: translateX(-50%);
+  width: min(300px, 46%); align-items: center;
+}
+body.touch-mode .chat-line { text-align: center; }
+body.touch-mode .hud-hint { display: none; }
+

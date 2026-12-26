@@ -46,7 +46,17 @@ Wake six sleeping beacons, cross seven regions, sail to five hidden islands, fis
 | Co-op chat | `T`, type, `Enter`; `Esc` to close |
 | Pause menu / close panel | `Esc` |
 
-Gamepad and touch controls are not implemented; a keyboard is required.
+### Touch controls (phones and tablets)
+
+On a touch device an on-screen control layer turns on by itself when play starts, and stays off on desktop browsers. `?touch=1` or `?touch=0` in the URL forces it on or off (handy for testing on a computer).
+
+- **Move:** the direction pad in the bottom-left corner. It follows your finger in eight directions.
+- **Actions (bottom-right):** `J` Swing (attack), `E` Talk (interact), `K` Bow, `R` Boomerang, `Q` Potion, `F` Fish. Hold Swing to keep attacking. Each button shows the same key letter that the prompts mention, so "Press E to talk" matches the `E` button.
+- **Menus (bottom-centre):** Bag, Map, Quests, Hero, Chat and Menu. On a narrow screen in portrait these fold into one `☰ Menu` button; the pause menu holds the same six entries.
+- **No overlap with the HUD:** on touch devices the keyboard-only HUD rows (bottom-left weapon slots and bottom-right key buttons) are hidden, the action prompt moves up, and the chat log moves to the top. The pad and buttons then sit in the free bottom corners. The controls hide while a menu, dialogue, fishing game, creator or chat box is open, and come back when it closes.
+- Menus, shops, dialogue, the fishing bar, the title screen and the character creator use normal buttons and scrollable panels, so they work by tapping and dragging.
+- A keyboard is still needed on desktop. Gamepads are not supported.
+
 
 ## Co-op quick start
 
@@ -61,7 +71,7 @@ Signaling uses the public PeerJS cloud broker; gameplay traffic is direct WebRTC
 
 The game was built to a 16–20 hour base-game target, with side content designed to stretch far beyond that. What is verified and what is estimated:
 
-- **Verified by automated tests:** world connectivity, dungeon room generation, economy/forging rules, quest tracking, clock/dungeon-reset rules, save round-trips, and a 59-check browser end-to-end run (solo flow, menus, shops, dungeon, fishing, boating, two-browser co-op including join, sync, chat, dungeon follow, leave/rejoin and host migration back to solo).
+- **Verified by automated tests:** world connectivity, dungeon room generation, economy/forging rules, quest tracking, clock/dungeon-reset rules, save round-trips, a 59-check browser end-to-end run (solo flow, menus, shops, dungeon, fishing, boating, two-browser co-op including join, sync, chat, dungeon follow, leave/rejoin and host migration back to solo), and a 37-check touch-control run (on-screen controls appear only on touch devices, stay inside the game view, do not overlap the HUD, and drive movement, attack, talk, menus and maps by touch).
 - **Estimated, not playtested to completion:** a first-time main story run is estimated at roughly **14–20 hours** (10 acts, 8 story dungeons of 6–15 rooms with bosses, six beacons spread across the map, gold/ore costs for late weapon levels). The **63 side quests** and optional dungeons are estimated to add **25–45+ hours** for completionists. These are design estimates from content counts and tuning, not the result of a full human playthrough; balance may be adjusted by editing the data tables in `src/data/`.
 
 ## Run locally
@@ -74,7 +84,8 @@ npm run dev       # http://127.0.0.1:5173
 npm run build     # production build in dist/
 npm run preview   # serve the production build
 npm test          # Vitest unit tests (world, dungeons, economy, quests, time, save)
-npm run build && npm run test:e2e   # Playwright browser smoke test, including two-browser co-op
+npm run build && npm run test:e2e   # Playwright browser smoke test (co-op) plus the touch-control test
+npm run test:touch                  # touch controls only (phone, portrait phone and tablet emulation)
 ```
 
 The end-to-end test uses a locally installed Chrome or Edge (override with `CHROME_PATH`), starts its own preview server on a random port, and writes screenshots to the OS temp folder (`emberleaf-shots`). Two-browser co-op in that test needs outbound access to the PeerJS cloud broker.
@@ -102,7 +113,9 @@ src/game/engine.js         Game class core: loop, input, movement, camera, rende
 src/game/engine-play.js    Interactions, shops, quests, loot, rest, fishing, death, menus
 src/game/engine-net.js     Hosting/joining, snapshots, client requests, reward resolution
 tests/unit/                Vitest suites
+src/game/touch.js          On-screen touch controls (touch devices only)
 tests/e2e/smoke.mjs        Playwright end-to-end smoke test
+tests/e2e/touch.mjs        Playwright touch-control test (phone, portrait, tablet)
 .github/workflows/deploy.yml  Builds, tests and deploys to GitHub Pages on push to main
 ```
 
@@ -113,7 +126,7 @@ tests/e2e/smoke.mjs        Playwright end-to-end smoke test
 - **Room codes** map to a fixed PeerJS peer ID (`emberleaf-v1-<CODE>`); a taken code is retried automatically. Room signaling depends on the public PeerJS broker.
 - **Voice chat** is optional and browser-dependent; echo cancellation and mute are handled with standard WebRTC controls. It was exercised only with Chrome's fake media devices in automated tests — real microphones have not been verified.
 - **Balance, story length and pacing** are tuned from content tables and automated checks, not from a full human playthrough. See the playtime section above.
-- **Browsers:** current Chrome, Edge and Firefox are the target. A keyboard is required.
+- **Browsers:** current Chrome, Edge and Firefox are the target. A keyboard is needed on desktop; phones and tablets use the on-screen controls. Touch was tested with Chrome's phone and tablet emulation (landscape phone, portrait phone, tablet), not on physical devices.
 - Original setting, characters, names, art and audio. Not affiliated with or derived from Nintendo assets.
 
 ## License
