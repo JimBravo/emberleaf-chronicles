@@ -26,6 +26,41 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Prepare Stames Arcade build and gameplay cover
+        timeout-minutes: 3
+        run: |
+          python3 -m http.server 8791 --bind 127.0.0.1 --directory dist >/tmp/emberleaf-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8791/ >/dev/null
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { writeFileSync } from 'node:fs';
+          const browser = await chromium.launch({channel:'chrome',headless:true});
+          try {
+            const page = await browser.newPage({viewport:{width:1280,height:800}});
+            await page.goto('http://127.0.0.1:8791/');
+            await page.click('[data-title="new"]');
+            await page.fill('#creator-name','Wanderer');
+            await page.click('[data-cc="submit"]');
+            await page.locator('#hud').waitFor({state:'visible'});
+            await page.waitForTimeout(1200);
+            const png = await page.locator('#game').evaluate(c=>c.toDataURL('image/png').split(',')[1]);
+            writeFileSync('/tmp/emberleaf-cover.png',Buffer.from(png,'base64'));
+          } finally { await browser.close(); }
+          JS
+          python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          root = Path('dist')
+          sha = os.environ['GITHUB_SHA']
+          files = {p.relative_to(root).as_posix():p for p in root.rglob('*') if p.is_file()}
+          files.update({'cover.png':Path('/tmp/emberleaf-cover.png'), 'LICENSE.txt':Path('LICENSE')})
+          data = {name:base64.b64encode(p.read_bytes()).decode('ascii') for name,p in files.items()}
+          out = root / ('stames-' + sha + '.json')
+          out.write_text(json.dumps({'revision':sha,'files':data}))
+          print('Stames Arcade package:',out.stat().st_size,'bytes',sorted(data))
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
